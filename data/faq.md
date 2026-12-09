@@ -1,5 +1,7 @@
+# J.J. College of Engineering and Technology – Student FAQ
 
-# College FAQ (made-up sample data)
+## College information
+College name: J.J. College of Engineering and Technology.
 
 ## Library timings
 The library is open Monday to Saturday from 8:30 am to 6:00 pm.
@@ -28,4 +30,16 @@ Visitors may meet students in the visitor room from 4:00 pm to 6:00 pm on weeken
 ## Bonafide certificate
 Request a bonafide certificate at the college office.
 It is ready in two working days.
+
+## Sports facilities
+J.J. College of Engineering and Technology provides indoor and outdoor sports facilities. Students can play cricket, football, volleyball, basketball and badminton. Indoor games are also available. Sports equipment is provided for students, and sports competitions are conducted.
+
+## Placement details
+The college provides placement training and career guidance to help students prepare for job opportunities. Placement activities include aptitude training, communication skills development and interview preparation.
+
+## Transport facilities
+The college provides transportation facilities for students through college buses. Students can use the bus service to travel between their locations and the college.
+
+## Department information
+J.J. College of Engineering and Technology offers various engineering and technology programs across different departments. Students can contact their respective departments for course-related information.
 

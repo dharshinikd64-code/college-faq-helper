@@ -3,12 +3,14 @@ from pathlib import Path
 
 
 def read_faq(path):
-    """Turn the FAQ file into a list of sections."""
     sections = []
 
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
-            sections.append({"title": line[3:], "text": ""})
+            sections.append({
+                "title": line[3:],
+                "text": ""
+            })
 
         elif sections and line.strip():
             old = sections[-1]["text"]
@@ -17,10 +19,32 @@ def read_faq(path):
     return sections
 
 
+def search_faq(question, sections):
+    question = question.lower().strip()
+
+    for section in sections:
+        if question in section["title"].lower():
+            return section["text"]
+
+    return "Sorry, I could not find that information."
+
+
 sections = read_faq("data/faq.md")
 
-for number, section in enumerate(sections, start=1):
-    print(number, section["title"])
+print("\nWelcome to J.J. College FAQ Chatbot!")
+print("\nAvailable Topics:")
 
-print()
-print("First answer:", sections[0]["text"])
+for number, section in enumerate(sections, start=1):
+    print(f"{number}. {section['title']}")
+
+print("\nYou can ask questions. Type 'exit' to stop.")
+
+while True:
+    question = input("\nAsk your question: ")
+
+    if question.lower().strip() == "exit":
+        print("Thank you for using J.J. College FAQ Chatbot!")
+        break
+
+    answer = search_faq(question, sections)
+    print("\nAnswer:", answer)
