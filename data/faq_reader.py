@@ -29,22 +29,23 @@ def search_faq(question, sections):
     return "Sorry, I could not find that information."
 
 
-sections = read_faq("data/faq.md")
+if __name__ == "__main__":
+    sections = read_faq("data/faq.md")
 
-print("\nWelcome to J.J. College FAQ Chatbot!")
-print("\nAvailable Topics:")
+    print("\nWelcome to J.J. College FAQ Chatbot!")
+    print("\nAvailable Topics:")
 
-for number, section in enumerate(sections, start=1):
-    print(f"{number}. {section['title']}")
+    for number, section in enumerate(sections, start=1):
+        print(f"{number}. {section['title']}")
 
-print("\nYou can ask questions. Type 'exit' to stop.")
+    print("\nYou can ask questions. Type 'exit' to stop.")
 
-while True:
-    question = input("\nAsk your question: ")
+    while True:
+        question = input("\nAsk your question: ")
 
-    if question.lower().strip() == "exit":
-        print("Thank you for using J.J. College FAQ Chatbot!")
-        break
+        if question.lower().strip() == "exit":
+            print("Thank you for using J.J. College FAQ Chatbot!")
+            break
 
-    answer = search_faq(question, sections)
-    print("\nAnswer:", answer)
+        answer = search_faq(question, sections)
+        print("\nAnswer:", answer)

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,29 +8,44 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="chat-container">
-        <h1>College FAQ Helper</h1>
 
-        <div class="bot-message">
-            Hello! Welcome to College FAQ Helper.
-            Ask me a college-related question.
-        </div>
+<div class="chat-container">
 
-        <form method="POST">
-            <input
-                type="text"
-                name="question"
-                placeholder="Type your question..."
-                required
-            >
-            <button type="submit">Ask</button>
-        </form>
-
-        {% if question %}
-        <div class="user-message">
-            {{ question }}
-        </div>
-        {% endif %}
+    <div class="chat-header">
+        <h2>College FAQ Assistant</h2>
+        <p>Your college information assistant</p>
     </div>
+
+    <div class="chat-messages">
+
+        <div class="message bot">
+            Hi! Welcome to College FAQ Helper.
+            How can I help you today?
+        </div>
+
+        {% for chat in chats %}
+            <div class="message user">
+                {{ chat.question }}
+            </div>
+
+            <div class="message bot">
+                {{ chat.answer }}
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <form class="chat-form" method="POST">
+        <input
+            type="text"
+            name="question"
+            placeholder="Type your message..."
+            required
+        >
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
 </body>
 </html>
