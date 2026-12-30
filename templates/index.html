@@ -24,13 +24,19 @@
         </div>
 
         {% for chat in chats %}
+
             <div class="message user">
                 {{ chat.question }}
             </div>
 
             <div class="message bot">
                 {{ chat.answer }}
+
+                {% if chat.source %}
+                    <p><small>Source: {{ chat.source }}</small></p>
+                {% endif %}
             </div>
+
         {% endfor %}
 
     </div>

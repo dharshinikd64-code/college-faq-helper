@@ -1,11 +1,9 @@
+
 from flask import Flask, render_template, request, session
-from data.faq_reader import read_faq, search_faq
+from service import answer_question
 
 app = Flask(__name__)
 app.secret_key = "college-faq-helper-secret-key"
-
-# Read FAQ data
-sections = read_faq("data/faq.md")
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -16,19 +14,19 @@ def home():
 
     if request.method == "POST":
 
-        question = request.form.get("question", "").strip()
+        question = request.form.get("question", "")
 
-        if question:
-            answer = search_faq(question, sections)
+        result = answer_question(question)
 
-            chats = session["chats"]
+        chats = session["chats"]
 
-            chats.append({
-                "question": question,
-                "answer": answer
-            })
+        chats.append({
+            "question": question,
+            "answer": result["answer"],
+            "source": result["source"]
+        })
 
-            session["chats"] = chats
+        session["chats"] = chats
 
     return render_template(
         "index.html",
@@ -45,7 +43,6 @@ def about():
     """
 
 
-# Health check route
 @app.route("/health")
 def health():
     return {"status": "ok"}
